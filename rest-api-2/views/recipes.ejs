@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Mano receptai</title></head>
+<body>
+  <h1>Mano receptai</h1>
+  <a href="/recipes/new">Naujas receptas</a> | <a href="/logout">Atsijungti</a>
+  <% if(recipes.length===0){ %><p>Nėra receptų.</p><% } %>
+  <% recipes.forEach(r=>{ %>
+    <div>
+      <h2><%= r.title %></h2>
+      <p><b>Ingredientai:</b> <%= r.ingredients.join(", ") %></p>
+      <p><b>Instrukcijos:</b> <%= r.instructions %></p>
+      <a href="/recipes/edit/<%= r._id %>">Redaguoti</a>
+      <form action="/recipes/delete/<%= r._id %>" method="post" style="display:inline">
+        <button type="submit">Ištrinti</button>
+      </form>
+    </div>
+  <% }) %>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Naujas receptas</title></head>
+<body>
+  <a href="/recipes">← Atgal</a>
+  <h1>Naujas receptas</h1>
+  <form action="/recipes" method="post">
+    <label>Pavadinimas <input name="title" required></label><br>
+    <label>Ingredientai (atskirti kableliais) <input name="ingredients"></label><br>
+    <label>Instrukcijos <textarea name="instructions"></textarea></label><br>
+    <button type="submit">Saugoti</button>
+  </form>
+</body>
+</html>

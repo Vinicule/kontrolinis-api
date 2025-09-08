@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Redaguoti receptą</title></head>
+<body>
+  <a href="/recipes">← Atgal</a>
+  <h1>Redaguoti receptą</h1>
+  <form action="/recipes/edit/<%= recipe._id %>" method="post">
+    <label>Pavadinimas <input name="title" value="<%= recipe.title %>" required></label><br>
+    <label>Ingredientai (atskirti kableliais) <input name="ingredients" value="<%= recipe.ingredients.join(', ') %>"></label><br>
+    <label>Instrukcijos <textarea name="instructions"><%= recipe.instructions %></textarea></label><br>
+    <button type="submit">Atnaujinti</button>
+  </form>
+</body>
+</html>
